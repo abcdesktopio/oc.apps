@@ -925,7 +925,7 @@
     "displayname": "Chrome",
     "showinview": "dock",
     "installrecommends" : true,
-    "args": "--no-first-run --no-default-browser-check --use-gl=angle --use-angle=gl-egl --ignore-gpu-blocklist --enable-gpu-rasterization --disable-dev-shm-usage",
+    "args": "--no-sandbox --no-first-run --no-default-browser-check --use-gl=angle --use-angle=gl-egl --ignore-gpu-blocklist --enable-gpu-rasterization --disable-dev-shm-usage",
     "path": "/usr/bin/google-chrome-stable",
     "template": "ghcr.io/abcdesktopio/oc.template.ubuntu.gtk.26.04",
     "mimetype": "text/html;text/xml;application/xhtml+xml;application/xml;application/rss+xml;application/rdf+xml;video/webm;",
@@ -975,7 +975,7 @@
     "debpackage": "dbus-x11 microsoft-edge-stable ttf-mscorefonts-installer fontconfig fonts-ubuntu xdg-utils libgles2 libgl1-mesa-dri libgles1 libglu1-mesa libglx-mesa0 libgl1 vulkan-tools libvulkan1 libgulkan-0.15-0t64 libgle3 libglfw3  libglu1-mesa libopengl0 libgles1 libosmesa6 libxtst6 libxv1 libegl1",
     "preruncommands": [ 
         "RUN echo ttf-mscorefonts-installer msttcorefonts/accepted-mscorefonts-eula select true | debconf-set-selections",
-	      "RUN curl https://packages.microsoft.com/keys/microsoft.asc  | apt-key add -",
+	    "RUN curl https://packages.microsoft.com/keys/microsoft.asc  | apt-key add -",
         "RUN echo \"deb [arch=$(dpkg --print-architecture)] https://packages.microsoft.com/repos/edge stable main\" > /etc/apt/sources.list.d/edge.list"
     ],
     "postruncommands": [
@@ -999,7 +999,7 @@
     "name": "edge",
     "showinview": "dock",
     "displayname": "Microsoft Edge",
-    "args": "--use-gl=angle --use-angle=gl-egl --ignore-gpu-blocklist --enable-gpu-rasterization --disable-dev-shm-usage",
+    "args": "--no-sandbox --use-gl=angle --use-angle=gl-egl --ignore-gpu-blocklist --enable-gpu-rasterization --disable-dev-shm-usage",
     "path": "/usr/bin/microsoft-edge-stable",
     "rules": { "homedir": { "default": true } },
     "template": "ghcr.io/abcdesktopio/oc.template.ubuntu.gtk.24.04",
@@ -1039,7 +1039,7 @@
     "launch": "microsoft-edge-pod.Microsoft-edge-pod",
     "name": "edge_pod",
     "displayname": "Microsoft Edge (Pod)",
-    "args": "--use-gl=angle --use-angle=gl-egl --ignore-gpu-blocklist --enable-gpu-rasterization --disable-dev-shm-usage --class=msedge-pod",
+    "args": "--no-sandbox --use-gl=angle --use-angle=gl-egl --ignore-gpu-blocklist --enable-gpu-rasterization --disable-dev-shm-usage --class=msedge-pod",
     "path": "/usr/bin/microsoft-edge-stable",
     "rules": { "homedir": { "default": true } },
     "template": "ghcr.io/abcdesktopio/oc.template.ubuntu.gtk.24.04",
