@@ -783,34 +783,8 @@
     "fileextensions": "htm;html;xml;gif",
     "secrets_requirement":  [ "ntlm", "kerberos" ],
     "desktopfile":"/usr/share/applications/firefox-almalinux10.desktop"
-}, {
-    "acl": { "permit": [ "all" ] },
-    "cat": "games",
-     "preruncommands": [
-        "RUN apt-get update && apt-get install  --no-install-recommends --yes vice libmp3lame0 git wget && apt-get clean",
-	"RUN mkdir -p /usr/lib/vice/C64/cartridge",
-        "RUN git clone https://github.com/stuartcarnie/vice-emu && mv vice-emu/vice/data/DRIVES/* /usr/lib/vice/C64 && cd /vice-emu/vice/data/C64 && mv chargen kernal basic /usr/lib/vice/C64",
-	"RUN wget http://www.zimmers.net/anonftp/pub/cbm/firmware/misc/c64carts/Super_Games_1-8000.bin -O /usr/lib/vice/C64/cartridge/Super_Games_1-8000.bin", 
-	"RUN wget http://www.zimmers.net/anonftp/pub/cbm/firmware/misc/c64carts/Super_Games_2-8000.bin -O /usr/lib/vice/C64/cartridge/Super_Games_2-8000.bin",
-	"RUN wget http://www.zimmers.net/anonftp/pub/cbm/firmware/misc/c64carts/Super_Games_3-8000.bin -O /usr/lib/vice/C64/cartridge/Super_Games_3-8000.bin",
-	"RUN wget http://www.zimmers.net/anonftp/pub/cbm/firmware/misc/c64carts/Super_Games_4-8000.bin -O /usr/lib/vice/C64/cartridge/Super_Games_4-8000.bin",
-	"RUN wget http://www.zimmers.net/anonftp/pub/cbm/firmware/misc/c64carts/C64638_Jack_Attack-8000.bin -O /usr/lib/vice/C64/cartridge/C64638_Jack_Attack-8000.bin",
-	"RUN wget http://www.zimmers.net/anonftp/pub/cbm/firmware/misc/c64carts/315102-01.bin -O /usr/lib/vice/C64/cartridge/315102-01.bin",
-	"RUN wget http://www.zimmers.net/anonftp/pub/cbm/firmware/misc/c64carts/315103-01.bin -O /usr/lib/vice/C64/cartridge/315103-01.bin"
-    ],
-    "debpackage": "",
-    "icon": "c64.svg",
-    "keyword": "x64,vice,commodore,c64",
-    "launch": "x64.X64",
-    "name": "vice",
-    "displayname": "Commodore64",
-    "installrecommends" : true,
-    "path": "/usr/bin/x64",
-    "template": "ghcr.io/abcdesktopio/oc.template.ubuntu.gtk.18.04",
-    "fileextensions": "crt;bin",
-    "desktopfile":"/usr/share/applications/x64.desktop",
-    "usedefaultapplication": false
-}, {
+}, 
+{
     "acl": { "permit": [ "all" ] },
     "cat": "office",
      "preruncommands": [
@@ -854,48 +828,6 @@
     "desktopfile":"/usr/share/applications/remmina-file.desktop",
     "rules": { "homedir": { "default": true } },
     "usedefaultapplication": true
-}, {
-    "acl": { "permit": [ "all" ] },
-    "cat": "office",
-    "platforms": "linux/amd64",
-    "preruncommands": [ 
-        "RUN apt-get update && curl -Ls -o /tmp/remarkable_1.87_all.deb https://remarkableapp.github.io/files/remarkable_1.87_all.deb && apt-get install --yes /tmp/remarkable_1.87_all.deb && apt-get clean && rm -rf /tmp/remarkable_1.87_all.deb && rm -rf /var/lib/apt/lists/*" ],
-    "debpackage": "",
-    "icon": "remarkable.svg",
-    "keyword": "markdown,editor",
-    "launch": "remarkable.Remarkable",
-    "name": "remarkable",
-    "displayname": "Remarkable",
-    "path": "/usr/bin/remarkable",
-    "template": "ghcr.io/abcdesktopio/oc.template.ubuntu.18.04",
-    "mimetype": "text/x-markdown;text/markdown;",
-    "legacyfileextensions": "md;markdown",
-    "fileextensions": "md;markdown",
-    "rules": { "homedir": { "default": true } },
-    "desktopfile":"/usr/share/applications/remarkable.desktop",
-    "usedefaultapplication": true
-}, {
-    "acl": { "permit": [ "all" ] },
-    "cat": "utilities",
-    "debpackage": "",
-    "platforms": "linux/amd64,linux/arm64",
-    "preruncommands": [ 
-        "RUN apt-get update && apt-get install  --no-install-recommends --yes libgtk-3-0 libx11-xcb1 libasound2 && apt-get clean",
-	"RUN echo uname=$(uname -m)",
-	"RUN if [ $(uname -m) = 'aarch64' ]; then curl -Ls -o /tmp/hyper.deb https://releases.hyper.is/download/deb_arm64; fi",
-        "RUN if [ $(uname -m) = 'x86_64' ];  then curl -Ls -o /tmp/hyper.deb https://releases.hyper.is/download/deb; fi",
-	"RUN apt-get update && apt-get install --no-install-recommends --yes /tmp/hyper.deb && apt-get clean && rm -rf /tmp/hyper.deb"
-    ],
-    "icon": "hyper.svg",
-    "keyword": "terminal,remote",
-    "launch": "hyper.Hyper",
-    "name": "hyper",
-    "path": "/opt/Hyper/hyper",
-    "mimetype": "x-scheme-handler/ssh",
-    "fileextensions":"",
-    "template": "ghcr.io/abcdesktopio/oc.template.ubuntu.minimal.22.04",
-    "rules": { "homedir": { "default": true } },
-    "desktopfile": "/usr/share/applications/hyper.desktop"
 }, {
     "acl": { "permit": [ "all" ] },
     "cat": "office",
