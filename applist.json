@@ -557,7 +557,7 @@
     "cat": "utilities,office",
     "platforms": "linux/amd64",
     "postruncommands": [
-	    "RUN curl -Ls -o /tmp/mongodb-compass_1.49.0_amd64.deb https://downloads.mongodb.com/compass/mongodb-compass_1.49.0_amd64.deb",
+	"RUN curl -Ls -o /tmp/mongodb-compass_1.49.0_amd64.deb https://downloads.mongodb.com/compass/mongodb-compass_1.49.0_amd64.deb",
         "RUN apt-get update && apt-get install --no-install-recommends -y /tmp/mongodb-compass_1.49.0_amd64.deb libasound2t64 && rm  /tmp/mongodb-compass_1.49.0_amd64.deb && apt-get clean"
     ],
     "debpackage": "dbus dbus-x11",
@@ -585,9 +585,9 @@
         "RUN echo 'deb [signed-by=/etc/apt/keyrings/packages.mozilla.org.asc] https://packages.mozilla.org/apt mozilla main' | tee -a /etc/apt/sources.list.d/mozilla.list > /dev/null"
     ],
     "postruncommands": [
-	"RUN mkdir -p /usr/lib/firefox-esr/distribution /usr/lib/firefox-esr/defaults/pref",
+	"RUN mkdir -p /usr/lib/firefox-esr/distribution /usr/lib/firefox-esr/defaults/pref /etc/firefox/policies",
         "COPY composer/init.d/init.firefox /composer/init.d/init.firefox-esr",
-	"COPY policies.js /usr/lib/firefox-esr/distibution",
+	"COPY policies.json /etc/firefox/policies",
 	"COPY firefox.cfg /usr/lib/firefox-esr",
 	"COPY autoconfig.js /usr/lib/firefox-esr/defaults/pref"
     ],
@@ -618,8 +618,8 @@
         "RUN add-apt-repository -y ppa:mozillateam/ppa"
     ],
     "postruncommands": [
-	"RUN mkdir -p /usr/lib/firefox/distribution /usr/lib/firefox/defaults/pref",
-	"COPY policies.json /usr/lib/firefox/distribution/policies.json",
+	"RUN mkdir -p /usr/lib/firefox/distribution /usr/lib/firefox/defaults/pref /etc/firefox/policies",
+	"COPY policies.json /etc/firefox/policies",
         "COPY firefox.cfg /usr/lib/firefox",
         "COPY autoconfig.js /usr/lib/firefox/defaults/pref",
         "COPY composer/init.d/init.firefox /composer/init.d/init.firefox"
@@ -651,8 +651,8 @@
         "RUN add-apt-repository -y ppa:mozillateam/ppa"
     ],
     "postruncommands": [
-	"RUN mkdir -p /usr/lib/firefox/distribution /usr/lib/firefox/defaults/pref",
-        "COPY policies.json /usr/lib/firefox/distribution/policies.json",
+	"RUN mkdir -p /usr/lib/firefox/distribution /usr/lib/firefox/defaults/pref /etc/firefox/policies",
+        "COPY policies.json /etc/firefox/policies",
         "COPY composer/init.d/init.firefox /composer/init.d/init.firefox",
 	"COPY firefox.cfg /usr/lib/firefox",
         "COPY autoconfig.js /usr/lib/firefox/defaults/pref",
@@ -680,9 +680,9 @@
     "cat": "office",
     "comment": "NSS_SDB_USE_CACHE=yes",
     "postruncommands": [ 
-	"RUN mkdir -p /usr/lib/firefox/distribution /usr/lib/firefox/defaults/pref",
+	"RUN mkdir -p /usr/lib/firefox/distribution /usr/lib/firefox/defaults/pref /etc/firefox/policies",
 	"COPY composer/init.d/init.firefox /composer/init.d/init.firefox",
-	"COPY policies.json /usr/lib/firefox/distribution",
+	"COPY policies.json /etc/firefox/policies",
 	"COPY firefox.cfg /usr/lib/firefox",
         "COPY autoconfig.js /usr/lib/firefox/defaults/pref",
         "COPY composer/init.d/init.firefox /composer/init.d/init.firefox"
@@ -702,49 +702,14 @@
     "fileextensions": "htm;html;xml;gif",
     "desktopfile":"/usr/share/applications/firefox-alpine-edge.desktop",
     "usedefaultapplication": true
-}, {
-    "acl": { "permit": [ "all" ] },
-    "rules": { "homedir": { "default": true } },
-    "platforms": "linux/amd64",
-    "cat": "office",
-    "preruncommands": [
-        "RUN install -d -m 0755 /etc/apt/keyrings",
-        "RUN apt-get update && apt-get install --no-install-recommends --yes wget && apt-get clean",
-        "RUN wget -q https://packages.mozilla.org/apt/repo-signing-key.gpg -O- | sudo tee /etc/apt/keyrings/packages.mozilla.org.asc > /dev/null",
-        "RUN echo 'deb [signed-by=/etc/apt/keyrings/packages.mozilla.org.asc] https://packages.mozilla.org/apt mozilla main' | tee -a /etc/apt/sources.list.d/mozilla.list > /dev/null",
-	    "RUN apt-get update && apt-cache policy firefox-esr",
-	    "RUN apt-get update && apt-cache policy firefox-esr-l10n-fr"
-    ],
-    "postruncommands": [
-        "COPY composer/init.d/init.firefox /composer/init.d/init.firefox-esr",
-	"RUN mkdir -p /usr/lib/firefox-esr/distribution /usr/lib/firefox-esr/defaults/pref",
-        "COPY policies.json /usr/lib/firefox-esr/distribution",
-	"COPY firefox.cfg /usr/lib/firefox",
-        "COPY autoconfig.js /usr/lib/firefox/defaults/pref"
-    ],
-    "debpackage": "ubuntu-restricted-extras ttf-mscorefonts-installer libavcodec-extra firefox-esr krb5-user hunspell-fr hunspell-de-de hunspell-ro hunspell-en-us firefox-esr-l10n-fr firefox-esr-l10n-ro firefox-esr-l10n-de language-pack-en language-pack-ro language-pack-fr-base language-pack-ro-base language-pack-en-base",
-    "comment": "NSS_SDB_USE_CACHE=yes firefox krb5-user samba-common-bin firefox-locale-en language-pack-en language-pack-en-base",
-    "icon": "circle_firefox.svg",
-    "keyword": "firefox,mozilla,web,internet",
-    "launch": "Navigator.firefoxesrubuntu2404",
-    "args": "--no-remote --class firefoxesrubuntu2404",
-    "name": "Firefox-esr-24-04",
-    "displayname": "Firefox (esr ubuntu 24.04)",
-    "path": "/usr/bin/firefox-esr",
-    "template": "ghcr.io/abcdesktopio/oc.template.ubuntu.24.04",
-    "mimetype": "text/html;text/xml;application/xhtml+xml;application/xml;application/rss+xml;application/rdf+xml;x-scheme-handler/http;x-scheme-handler/https;x-scheme-handler/ftp;video/webm;application/x-xpinstall;",
-    "legacyfileextensions": "htm;html;xml",
-    "fileextensions": "htm;html;xml;gif",
-    "secrets_requirement":  [ "kerberos" ],
-    "desktopfile":"/usr/share/applications/firefox-esr-ubuntu-24-04.desktop",
-    "usedefaultapplication": true
-}, {
+}, 
+{
     "acl": { "permit": [ "all" ] },
     "rules": { "homedir": { "default": true } },
     "cat": "office",
     "postruncommands": [
-	"RUN mkdir -p /usr/lib/firefox/distribution /usr/lib/firefox/defaults/pref",
-        "COPY policies.json /usr/lib/firefox/distribution/policies.json",
+	"RUN mkdir -p /usr/lib/firefox/distribution /usr/lib/firefox/defaults/pref /etc/firefox/policies",
+	"COPY policies.json /etc/firefox/policies",
         "COPY composer/init.d/init.firefox /composer/init.d/init.firefox",
 	"COPY firefox.cfg /usr/lib/firefox",
         "COPY autoconfig.js /usr/lib/firefox/defaults/pref",
@@ -771,13 +736,13 @@
     "rules": { "homedir": { "default": true } },
     "cat": "office",
     "postruncommands": [
-	"RUN mkdir -p /usr/lib/firefox/distribution /usr/lib/firefox/defaults/pref",
+	"RUN mkdir -p /usr/lib/firefox/distribution /usr/lib/firefox/defaults/pref /etc/firefox/policies",
 	"COPY firefox.cfg /usr/lib/firefox",
         "COPY autoconfig.js /usr/lib/firefox/defaults/pref",
-        "COPY policies.json /usr/lib/firefox/distribution/policies.json",
+        "COPY policies.json /etc/firefox/policies",
 	"COPY composer/init.d/init.firefox /composer/init.d/init.firefox"
     ],
-    "rpmpackage": [ "firefox", "mesa-libGL", "google-noto-fonts-common", "liberation-fonts" ],
+    "rpmpackage": [ "firefox", "mesa-libGL", "mesa-dri-drivers", "mesa-libEGL", "google-noto-fonts-common", "liberation-fonts", "dejavu-sans-fonts", "dejavu-serif-fonts", "dejavu-sans-mono-fonts", "google-noto-sans-fonts", "google-noto-serif-fonts", "google-noto-emoji-color-fonts" ],
     "comment": "NSS_SDB_USE_CACHE=yes firefox krb5-user samba-common-bin firefox-locale-en language-pack-en language-pack-en-base",
     "icon": "circle_firefox.svg",
     "keyword": "firefox,mozilla,web,internet",
