@@ -10,6 +10,8 @@
     "HardwareAcceleration": false,
     "NoDefaultBookmarks": true,
     "OverrideFirstRunPage": "",
+    "OverridePostUpdatePage": "",
+    "DisableProfileImport": true
     "Preferences": {
       "browser.cache.disk.parent_directory": "${home}/Downloads",
       "toolkit.legacyUserProfileCustomizations.stylesheets": { "Value": true, "Status": "user" }
