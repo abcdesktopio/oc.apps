@@ -1,18 +1,31 @@
 {
   "policies": {
-    "DisableFirefoxAccounts": true,
-    "DisableSetDesktopBackground": true,
-    "DisableAppUpdate": true,
-    "DisableTelemetry": true,
-    "DontCheckDefaultBrowser": true,
-    "DisableSystemAddonUpdate": true,
+    "CaptivePortal": false,
     "DefaultDownloadDirectory": "${home}/Downloads",
+    "DisableAppUpdate": true,
+    "DisableFirefoxAccounts": true,
+    "DisableFirefoxStudies": true,
+    "DisableProfileRefresh": true,
+    "DisableSetDesktopBackground": true,
+    "DisableSystemAddonUpdate": true,
+    "DisableTelemetry": true,
+    "DisplayBookmarksToolbar": true,
+    "DisplayMenuBar": "default-on",
+    "DontCheckDefaultBrowser": true,
     "HardwareAcceleration": false,
+    "Homepage": {
+      "StartPage": "homepage",
+      "URL": "https://www.abcdesktop.io/",
+      "Locked": true
+    },
     "NoDefaultBookmarks": true,
     "OverrideFirstRunPage": "",
     "Preferences": {
       "browser.cache.disk.parent_directory": "${home}/Downloads",
-      "toolkit.legacyUserProfileCustomizations.stylesheets": { "Value": true, "Status": "user" }
-    }
+      "network.captive-portal-service.enabled": false,
+      "network.connectivity-service.enabled": false
+    },
+    "SSLVersionMax": "tls1.3",
+    "SSLVersionMin": "tls1.2"
   }
 }
