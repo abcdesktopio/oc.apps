@@ -9,7 +9,7 @@
     "DisableSetDesktopBackground": true,
     "DisableSystemAddonUpdate": true,
     "DisableTelemetry": true,
-    "DisplayBookmarksToolbar": true,
+    "DisplayBookmarksToolbar": "newtab",
     "DisplayMenuBar": "default-on",
     "DontCheckDefaultBrowser": true,
     "HardwareAcceleration": false,
@@ -23,7 +23,11 @@
     "Preferences": {
       "browser.cache.disk.parent_directory": "${home}/Downloads",
       "network.captive-portal-service.enabled": false,
-      "network.connectivity-service.enabled": false
+      "network.connectivity-service.enabled": false,
+      "browser.translations.automaticallyPopup": {
+        "Value": false,
+        "Status": "default"
+      }
     },
     "SSLVersionMax": "tls1.3",
     "SSLVersionMin": "tls1.2"
