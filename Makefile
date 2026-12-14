@@ -30,7 +30,7 @@ dockerfile:
 	for dir in $(wildcard *.d); do \
             rm $$dir | true;\
         done 
-	node make.js -r '4.4'
+	node make.js -r '4.5'
 	echo "Number of file generated: $(words $(wildcard *.d))"
 
 build:
