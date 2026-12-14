@@ -29,6 +29,7 @@
         "Status": "default"
       }
     },
+    "SkipTermsOfUse": true,
     "SSLVersionMax": "tls1.3",
     "SSLVersionMin": "tls1.2"
   }
